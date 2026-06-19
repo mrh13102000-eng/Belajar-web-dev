@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Daftar Nama</title>
+  </head>
+  <body>
+    <h2>Daftar Nama</h2>
+    <input type="text" id="input" placeholder="Masukkan nama" />
+    <button onclick="tambahNama()">Tambah</button>
+    <button id="btnTambah">Tambah</button>
+    <ul id="list">
+      <!-- nama-nama akan muncul di sini -->
+    </ul>
+
+    <script>
+      let daftarNama = [];
+      // kode JavaScript di sini
+      function tambahNama() {
+        // Langkah 1: ambil nilai dari input
+        let nama = document.getElementById("input").value;
+        //Tambah validasi data
+        if (nama == "") {
+          return alert("Nama tidak boleh kosong!");
+        }
+        // Cek nama yang sudah ada
+        if (daftarNama.includes(nama.toLowerCase())) {
+          return alert("Nama sudah ada!");
+        }
+        daftarNama.push(nama.toLowerCase());
+        // Langkah 2: buat elemen <li> baru
+        let li = document.createElement("li");
+
+        li.textContent = nama;
+        // Langkah 3: buat tombol hapus
+        let btn = document.createElement("button");
+        btn.textContent = "Hapus";
+        btn.onclick = function () {
+          // Hapus Array dulu
+          daftarNama = daftarNama.filter(function (n) {
+            return n !== nama.toLowerCase();
+          });
+          li.remove();
+        };
+        // Langkah 4: masukkan tombol ke dalam <li>
+        li.appendChild(btn);
+        // Langkah 5: masukkan <li> ke dalam <ul>
+        document.getElementById("list").appendChild(li);
+        // Langkah 6: bersihkan input setelah menambahkan nama
+        document.getElementById("input").value = "";
+        // tambah baris ini
+      }
+      document
+        .getElementById("btnTambah")
+        .addEventListener("click", tambahNama);
+      // Dengarkan event "keydown" pada input:
+      document
+        .getElementById("input")
+        .addEventListener("keydown", function (event) {
+          // console.log(event.key); // cek tombol apa yang ditekan
+          if (event.key === "Enter") {
+            // jalankan sesuatu!
+            tambahNama();
+          }
+        });
+    </script>
+  </body>
+</html>
